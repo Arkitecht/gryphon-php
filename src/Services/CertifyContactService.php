@@ -93,6 +93,10 @@ class CertifyContactService extends Service
             $wsdl = 'https://testwebsvcs.gryphon.ai/CoreServices40/services/CertifyContact?wsdl';
         }
 
+        if ($this->debug()) {
+            $options['trace'] = true;
+        }
+
         $this->client = $client = new CertifyContact($options, $wsdl);
         $this->gryphon_service->setClient($client);
 

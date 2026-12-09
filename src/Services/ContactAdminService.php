@@ -170,6 +170,10 @@ class ContactAdminService extends Service
             $wsdl = 'https://testwebsvcs.gryphon.ai/CoreServices40/services/ContactAdmin?wsdl';
         }
 
+        if ($this->debug()) {
+            $options['trace'] = true;
+        }
+
         $this->client = $client = new ContactAdmin($options, $wsdl);
         $this->gryphon_service->setClient($client);
         
