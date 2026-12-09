@@ -2,7 +2,9 @@
 
 namespace Arkitecht\Gryphon\SOAP;
 
-class CertifyContact extends \SoapClient
+use Arkitecht\Gryphon\Classes\GryphonSoapClient;
+
+class CertifyContact extends GryphonSoapClient
 {
 
     /**

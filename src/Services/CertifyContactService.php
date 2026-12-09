@@ -133,8 +133,12 @@ class CertifyContactService extends Service
         $response = $client->certifyContact($request);
 
         if ($this->debug()) {
+            print "-------------    REQUEST   --------------- \n";
             print $this->getLastRequest();
+            print "------------------------------------------ \n\n";
+            print "-------------    RESPONSE   -------------- \n";
             print $this->getLastResponse();
+            print "------------------------------------------ \n\n";
         }
 
         return $response;
