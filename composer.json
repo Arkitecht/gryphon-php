@@ -19,7 +19,7 @@
         "phpunit/phpunit": "^10.5"
     },
     "require": {
-        "ext-soap",
+        "ext-soap":  "*",
         "nesbot/carbon": "^3.8"
     }
 }
