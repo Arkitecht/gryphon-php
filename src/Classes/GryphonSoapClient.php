@@ -38,8 +38,6 @@ class GryphonSoapClient extends \SoapClient
             $oneWay
         );
 
-        // Update __last_request so __getLastRequest() reflects the modified XML
-        $this->__last_request = $cleanRequest;
         $this->__cleanRequest = $cleanRequest;
 
         return $response;
