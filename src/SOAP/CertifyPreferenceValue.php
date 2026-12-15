@@ -11,6 +11,11 @@ class CertifyPreferenceValue
     protected $value = null;
 
     /**
+     * @var string[] $preferenceName
+     */
+    protected $preferenceName = null;
+
+    /**
      * @param string[] $value
      */
     public function __construct(array $value)

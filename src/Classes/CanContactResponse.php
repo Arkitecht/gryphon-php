@@ -4,6 +4,7 @@ namespace Arkitecht\Gryphon\Classes;
 
 use Arkitecht\Gryphon\SOAP\CertificationDetails;
 use Arkitecht\Gryphon\SOAP\CertificationResults;
+use Arkitecht\Gryphon\SOAP\CertifyChannelResp;
 
 class CanContactResponse
 {
@@ -11,21 +12,39 @@ class CanContactResponse
     public string $value;
     protected $response;
     protected $verbose;
+    protected ?CertifyChannelResp $channel;
 
     const PERMANENT_RESULTS = ['certstatus', 'cma', 'crtc', 'dma', 'federal', 'internal', 'state', 'vip'];
     const TEMPORARY_RESULTS = ['curfew', 'special', 'frequency'];
 
-    public function __construct(string $value, string $type, CertificationDetails $response, bool $verbose = false)
+    public function __construct(string $value, string $type, CertificationDetails $response, bool $verbose = false, ?CertifyChannelResp $channel = null)
     {
         $this->value = $value;
         $this->type = $type;
         $this->response = $response;
         $this->verbose = $verbose;
+        $this->channel = $channel;
     }
 
     public function isVerbose(): bool
     {
         return $this->verbose;
+    }
+
+    public function isError(): bool
+    {
+        $status = $this->response->getStatus();
+
+        return $this->response->getError() || $status > 1;
+    }
+
+    public function error(): ?string
+    {
+        if ( !$this->isError() ) {
+            return null;
+        }
+
+        return $this->response->getStatusText() ?: $this->channel?->getChannelText();
     }
 
     public function canContact(): bool
@@ -67,5 +86,10 @@ class CanContactResponse
     public function response(): CertificationDetails
     {
         return $this->response;
+    }
+
+    public function channel(): ?CertifyChannelResp
+    {
+        return $this->channel;
     }
 }

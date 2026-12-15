@@ -30,17 +30,23 @@ class GryphonSoapClient extends \SoapClient
 
         $cleanRequest = $dom->saveXML();
 
-        $response = parent::__doRequest(
-            $cleanRequest,
-            $location,
-            $action,
-            $version,
-            $oneWay
-        );
-
         $this->__cleanRequest = $cleanRequest;
 
-        return $response;
+        return $this->sendRequest($cleanRequest, $location, $action, $version, $oneWay);
+    }
+
+    /**
+     * Send the cleaned request over the wire. Separated out so tests can stub the network call.
+     */
+    protected function sendRequest(
+        string $request,
+        string $location,
+        string $action,
+        int    $version,
+        bool   $oneWay = false
+    ): ?string
+    {
+        return parent::__doRequest($request, $location, $action, $version, $oneWay);
     }
 
     public function __getLastRequest(): ?string
